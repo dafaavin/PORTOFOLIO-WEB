@@ -153,6 +153,12 @@ const GlassBadge = ({ icon: Icon, title, subtitle, className = '' }) => (
   </div>
 );
 
+const SkillBadge = ({ children, name }) => (
+  <span className="inline-flex items-center gap-3 px-6 py-4 bg-white border-2 border-black rounded-2xl font-heading font-black text-base uppercase tracking-wider hover:bg-[#CCFF00] transition-all duration-200 cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5">
+    {children} {name}
+  </span>
+);
+
 const ProjectCard = ({ image, title, category }) => (
   <div className="group relative rounded-3xl overflow-hidden cursor-pointer">
     <div className="aspect-[4/3] w-full overflow-hidden">
@@ -286,23 +292,37 @@ export default function App() {
               </div>
             </div>
 
-            <div className="relative h-[500px] hidden lg:block">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[450px] rounded-[40px] bg-gradient-to-br from-[#111111] to-[#0018a8] overflow-hidden border-2 border-white/10 shadow-2xl">
-                 <img src="/assets/PP.png" alt="Muhammad Hestiavin Daffa" className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <div className="relative h-[400px] sm:h-[500px] w-full flex justify-center order-first lg:order-last">
+
+
+              {/* Kartu Foto */}
+              <div className="relative w-[280px] h-[350px] sm:w-[350px] sm:h-[450px] rounded-[30px] sm:rounded-[40px] bg-gradient-to-br from-[#111111] to-[#0018a8] overflow-hidden border-2 border-white/10 shadow-2xl">
+                <img src="/assets/PP.png" alt="Muhammad Hestiavin Daffa" className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
               </div>
 
+              {/* Badge Frontend (Kiri Atas) */}
+              {/* Badge Frontend - Kiri Atas */}
               <GlassBadge 
                 icon={Code} 
                 title="Frontend Dev" 
-                subtitle="React, Next.js, TS" 
-                className="absolute top-[10%] -left-[10%] z-30"
+                subtitle="React, Next.js" 
+                className="absolute -top-4 -left-4 z-30 scale-[0.65] sm:scale-100"
               />
-              
+
+              {/* Badge UI/UX Design - Kanan Tengah */}
               <GlassBadge 
                 icon={Layout} 
                 title="UI/UX Design" 
                 subtitle="Figma to Code" 
-                className="absolute bottom-[20%] -right-[5%] z-30 delay-150"
+                className="absolute top-1/2 -right-6 -translate-y-1/2 z-30 scale-[0.65] sm:scale-100"
+              />
+
+              {/* Badge Graphic Design - Kiri Bawah */}
+              <GlassBadge 
+                icon={Smartphone} 
+                title="Graphic Design" 
+                subtitle="Adobe, Figma" 
+                className="absolute bottom-11 -left-4 z-30 scale-[0.65] sm:scale-100"
               />
               
               <div className="absolute top-[20%] right-[10%] z-20 animate-[spin_10s_linear_infinite]">
@@ -370,25 +390,25 @@ export default function App() {
             </div>
 
             {/* 2. SOFTWARE & TECHNOLOGIES */}
-            <div>
-              <div className="flex justify-center mb-12">
-                <h3 className="font-heading text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-4 bg-white px-8 py-4 border-2 border-black rounded-2xl shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-                  <span className="w-6 h-2 bg-[#CCFF00]"></span> Software & Technologies
-                </h3>
-              </div>
-              <div className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
-                <span className="inline-flex items-center gap-3 px-6 py-4 bg-white border-2 border-black rounded-2xl font-heading font-black text-base uppercase tracking-wider hover:bg-[#CCFF00] transition-all duration-200 cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5"><FigmaLogo /> Figma</span>
-                <span className="inline-flex items-center gap-3 px-6 py-4 bg-white border-2 border-black rounded-2xl font-heading font-black text-base uppercase tracking-wider hover:bg-[#CCFF00] transition-all duration-200 cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5"><ReactLogo /> React JS</span>
-                <span className="inline-flex items-center gap-3 px-6 py-4 bg-white border-2 border-black rounded-2xl font-heading font-black text-base uppercase tracking-wider hover:bg-[#CCFF00] transition-all duration-200 cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5"><NextJsLogo /> Next.js</span>
-                <span className="inline-flex items-center gap-3 px-6 py-4 bg-white border-2 border-black rounded-2xl font-heading font-black text-base uppercase tracking-wider hover:bg-[#CCFF00] transition-all duration-200 cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5"><CodeLogo /> TypeScript</span>
-                <span className="inline-flex items-center gap-3 px-6 py-4 bg-white border-2 border-black rounded-2xl font-heading font-black text-base uppercase tracking-wider hover:bg-[#CCFF00] transition-all duration-200 cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5"><CodeLogo /> Tailwind CSS</span>
-                <span className="inline-flex items-center gap-3 px-6 py-4 bg-white border-2 border-black rounded-2xl font-heading font-black text-base uppercase tracking-wider hover:bg-[#CCFF00] transition-all duration-200 cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5"><FirebaseLogo /> Firebase</span>
-                <span className="inline-flex items-center gap-3 px-6 py-4 bg-white border-2 border-black rounded-2xl font-heading font-black text-base uppercase tracking-wider hover:bg-[#CCFF00] transition-all duration-200 cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5"><AndroidStudioLogo /> Android Studio</span>
-                <span className="inline-flex items-center gap-3 px-6 py-4 bg-white border-2 border-black rounded-2xl font-heading font-black text-base uppercase tracking-wider hover:bg-[#CCFF00] transition-all duration-200 cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5"><CodeLogo /> Java</span>
-                <span className="inline-flex items-center gap-3 px-6 py-4 bg-white border-2 border-black rounded-2xl font-heading font-black text-base uppercase tracking-wider hover:bg-[#CCFF00] transition-all duration-200 cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5"><CodeLogo /> PHP</span>
-                <span className="inline-flex items-center gap-3 px-6 py-4 bg-white border-2 border-black rounded-2xl font-heading font-black text-base uppercase tracking-wider hover:bg-[#CCFF00] transition-all duration-200 cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5"><CodeLogo /> Python</span>
-              </div>
+
+            <div className="flex justify-center mb-12">
+              <h3 className="font-heading text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-4 bg-white px-8 py-4 border-2 border-black rounded-2xl shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                <span className="w-6 h-2 bg-[#CCFF00]"></span> Software & Technologies
+              </h3>
             </div>
+            
+            <div className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
+  {/* Perhatikan penambahan tanda '/' di awal src */}
+  <SkillBadge name="Figma"><img src="/assets/figma.png" alt="Figma" className="w-6 h-6 object-contain" /></SkillBadge>
+  <SkillBadge name="Canva"><img src="/assets/canva.png" alt="Canva" className="w-6 h-6 object-contain" /></SkillBadge>
+  <SkillBadge name="VS Code"><img src="/assets/vscode.png" alt="VS Code" className="w-6 h-6 object-contain" /></SkillBadge>
+  <SkillBadge name="React"><img src="/assets/React.png" alt="React" className="w-6 h-6 object-contain" /></SkillBadge>
+
+  <SkillBadge name="Frontend"><img src="/assets/frontend.png" alt="Frontend" className="h-6 w-auto object-contain" /></SkillBadge>
+  <SkillBadge name=""><img src="/assets/google-workspace.png" alt="Google" className="h-6 w-auto object-contain" /></SkillBadge>
+  <SkillBadge name="Corel Draw"><img src="/assets/corel.png" alt="Corel" className="h-6 w-auto object-contain" /></SkillBadge>
+  <SkillBadge name=""><img src="/assets/Capcut.png" alt="Capcut" className="h-6 w-auto object-contain" /></SkillBadge>
+</div>
           </div>
         </section>
 
@@ -449,27 +469,8 @@ export default function App() {
       />
     </a>
   </div>
-  <div>
-    <ProjectCard 
-      image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop"
-      title="E-Commerce Modern"
-      category="Frontend / Tailwind"
-    />
-  </div>
-  <div>
-    <ProjectCard 
-      image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop"
-      title="E-Commerce Modern"
-      category="Frontend / Tailwind"
-    />
-  </div>
-  <div className="md:mt-12">
-    <ProjectCard 
-      image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop"
-      title="E-Commerce Modern"
-      category="Frontend / Tailwind"
-    />
-  </div>
+  
+ 
 </div>
 
              <div className="mt-20 text-center">
@@ -488,9 +489,9 @@ export default function App() {
                style={{ backgroundImage: 'linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px)', backgroundSize: '50px 50px' }}>
           </div>
 
-          <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <div className="max-w-4xl mx-auto px-6 relative z-10">
             <div className="flex flex-col items-center text-center mb-24">
-               <h2 className="font-heading font-black text-6xl md:text-[8rem] leading-[0.8] uppercase tracking-tighter text-white mb-8">
+               <h2 className="font-heading font-black text-3xl md:text-[6rem] leading-[0.8] uppercase tracking-tighter text-white mb-8">
                  Let's Work<br/>
                  <span className="text-[#CCFF00]">Together.</span>
                </h2>
@@ -498,7 +499,7 @@ export default function App() {
                  Looking for a developer who understands design? Let's build something extraordinary together.
                </p>
 
-               <a href="https://mail.google.com/mail/?view=cm&fs=1&to=muhammadhestiavindaffa@gmail.com" className="group flex items-center gap-4 text-3xl md:text-5xl font-heading font-bold text-white hover:text-[#CCFF00] transition-colors">
+               <a href="https://mail.google.com/mail/?view=cm&fs=1&to=muhammadhestiavindaffa@gmail.com" className="group flex items-center gap-4 text-1xl md:text-3xl font-heading font-bold text-white hover:text-[#CCFF00] transition-colors">
                   muhammadhestiavindaffa@gmail.com
                   <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#CCFF00] text-[#0024FF] flex items-center justify-center transition-transform group-hover:rotate-45 group-hover:scale-110">
                     <ArrowRight size={32} />
